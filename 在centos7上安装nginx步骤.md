@@ -4,7 +4,7 @@
  2.  接着在文件中添加这些内容：  
 [nginx] <br>
 name=nginx repo  <br>
-baseurl=http://nginx.org/packages/OS/OSRELEASE/$basearch/  <br>
+baseurl=http://nginx.org/packages/centos/7/$basearch/  <br>
 gpgcheck=0  <br>
 enabled=1 <br>
 ## 安装nginx ##
