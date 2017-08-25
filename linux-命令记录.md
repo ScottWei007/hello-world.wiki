@@ -3,3 +3,4 @@
 2.  chgrp：改變所屬群組；chown：改變檔案擁有者；chmod文件权限：  分別是owner/group/others三種身份各有自己的read/write/execute權限，r:4，w:2，x:1，比如： -rwxr-xr-- ，那麼權限的分數就成為 [4+2+1][4+0+1][4+0+0]=754    chmod 754
 3.  touch :修改檔案時間或建置新檔。 
 4. 查看端口：netstat –apn  或者查看具体端口：netstat –apn | grep 8080  查看被占用端口线程好 ：ps -aux | grep java，或者直接：ps -aux | grep pid 
+5.强行删除：rm -rf
