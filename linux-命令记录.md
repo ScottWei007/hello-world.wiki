@@ -5,3 +5,6 @@
 4. 查看端口：netstat –apn  或者查看具体端口：netstat –apn | grep 8080  查看被占用端口线程好 ：ps -aux | grep java，或者直接：ps -aux | grep pid 
 5. 强行删除：rm -rf  
 6. 删除用户 userdel git groupdel git
+7. 后台运行：nohup java -jar demo-0.0.1-SNAPSHOT.jar  &
+8. jobs 查看当前有多少在后台运行的命令
+
