@@ -10,10 +10,10 @@
 6. 删除用户 userdel git groupdel git
 7. 后台运行：nohup java -jar demo-0.0.1-SNAPSHOT.jar  &
 8. jobs 查看当前有多少在后台运行的命令
-9.  查看虚拟内存:free ，
-    创建一个1个G的SWAP交换区空白文件:dd if=/dev/zero of=/swap bs=1M count=1024 ，
-    使用文件作为swap交换区: mkswap -f /swap ，
-    启用刚才创建的Swap文件: swapon /swap  ，
-    开机自动启用swap文件交换区，修改/etc/fstab文件 ： /swap swap swap defaults 0 0   ，
+9.  查看虚拟内存:free ；
+    创建一个1个G的SWAP交换区空白文件:dd if=/dev/zero of=/swap bs=1M count=1024 ；
+    使用文件作为swap交换区: mkswap -f /swap ；
+    启用刚才创建的Swap文件: swapon /swap  ；
+    开机自动启用swap文件交换区，修改/etc/fstab文件 ： /swap swap swap defaults 0 0   ；
     命令关闭swap（关闭swap后删除对应的swap文件即可删除swap交换区）： swapoff /swap  
 
