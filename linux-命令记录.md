@@ -16,4 +16,6 @@
     启用刚才创建的Swap文件: swapon /swap  ；
     开机自动启用swap文件交换区，修改/etc/fstab文件 ： /swap swap swap defaults 0 0   ；
     命令关闭swap（关闭swap后删除对应的swap文件即可删除swap交换区）： swapoff /swap  
+10. 查找文件中的文本： grep ‘test’ d* （grep '文本' 文件名）；  
+    查找文件：find / -name httpd.conf　　#在根目录下查找文件httpd.conf，表示在整个硬盘查找
 
