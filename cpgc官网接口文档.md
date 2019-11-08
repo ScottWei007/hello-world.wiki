@@ -1,3 +1,13 @@
+##  返回码含义
+* code：   msg
+* 0：       请求异常
+* 1：       请求成功
+* 2：       用户未登陆
+* 3：       用户或者密码错误
+* 4：       参数校验错误
+
+
+## 首页接口详情（不需要校验用户是否登录）
 ###  1.接口描述：官网主页轮播图
 
 接口地址：	/homePage/picture
@@ -6,9 +16,14 @@ HTTP请求方式：	GET
 
 返回格式：	JSON
 
+请求参数： 无
+
 返回json格式示例：
 
-[{"id":"1","status":0,"createTime":"2019-10-21 19:48:07","name":"cpgc1.jpg","uri":"/picture/cpgc1.jpg","type":0,"order":1},{"id":"2","status":0,"createTime":"2019-10-21 19:48:07","name":"cpgc2.jpg","uri":"/picture/cpgc2.jpg","type":0,"order":2},{"id":"3","status":0,"createTime":"2019-10-21 19:48:07","name":"cpgc3.jpg","uri":"/picture/cpgc3.jpg","type":0,"order":3},{"id":"4","status":0,"createTime":"2019-10-21 19:48:07","name":"cpgc4.jpg","uri":"/picture/cpgc4.jpg","type":0,"order":4},{"id":"5","status":0,"createTime":"2019-10-21 19:48:07","name":"cpgc5.jpg","uri":"/picture/cpgc5.jpg","type":0,"order":5}]
+{"code":1,
+"msg":"请求成功",
+"data":[{"id":"2","status":0,"createTime":"2019-11-06 18:35:59","rid":"585cbc9e4da6496194ce6bfc71cb29a9","uri":"\\ccab0c8d7b16483e97b0d1ada521102a.jpg","type":2,"order":0},{"id":"2","status":0,"createTime":"2019-11-06 18:35:59","rid":"585cbc9e4da6496194ce6bfc71cb29a9","uri":"\\ccab0c8d7b16483e97b0d1ada521102a.jpg","type":2,"order":0}]
+}
 
 
 ###  2.接口描述：官网主页视频
@@ -17,11 +32,16 @@ HTTP请求方式：	GET
 
 HTTP请求方式：	GET
 
+请求参数： 无
+
 返回格式：	JSON
 
 返回json格式示例：
 
-[{"id":"6","status":0,"createTime":"2019-10-21 19:48:07","name":"cpgc10.mp4","uri":"/video/cpgc10.mp4","type":0,"order":1}]
+{"code":1,
+"msg":"请求成功",
+"data":[{"id":"2","status":0,"createTime":"2019-11-06 18:35:59","rid":"585cbc9e4da6496194ce6bfc71cb29a9","uri":"\\ccab0c8d7b16483e97b0d1ada521102a.jpg","type":2,"order":0},{"id":"2","status":0,"createTime":"2019-11-06 18:35:59","rid":"585cbc9e4da6496194ce6bfc71cb29a9","uri":"\\ccab0c8d7b16483e97b0d1ada521102a.jpg","type":2,"order":0}]
+}
 
 
 ###  3.接口描述：官网新闻
@@ -30,8 +50,253 @@ HTTP请求方式：	GET
 
 HTTP请求方式：	GET
 
+请求参数： 无
+
 返回格式：	JSON
 
 返回json格式示例：
 
-[{"id":"1","status":1,"createTime":"2019-10-23 16:55:17","title":"新闻标题1","author":"新闻作者1","rid":"1","abstracts":"新闻摘要1","content":"新闻内容1","uri":"/picture/cpgc1.jpg"},{"id":"2","status":1,"createTime":"2019-10-23 16:55:17","title":"新闻标题2","author":"新闻作者2","rid":"4","abstracts":"新闻摘要2","content":"新闻内容2","uri":"/picture/cpgc4.jpg"},{"id":"3","status":1,"createTime":"2019-10-23 16:55:17","title":"新闻标题3","author":"新闻作者3","rid":"5","abstracts":"新闻摘要3","content":"新闻内容3","uri":"/picture/cpgc5.jpg"}]
+{"code":1,"msg":"请求成功","data":[{"id":"2","status":1,"createTime":"2019-11-06 19:28:21","title":"test","author":null,"rid":"e110e93d08cd4bb8858f378fd0662005","abstracts":null,"content":"我去","uri":"\\3401d58595a84332a8dab5a79ab65b0b.jpg"}]}
+
+###  4.接口描述：提交联系人信息
+
+接口地址：	/homePage/contact
+
+HTTP请求方式：	POST
+
+请求参数： name：名字，email：邮件，phone：手机，content：内容
+
+返回格式：	JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":1}
+
+
+## 内容管理系统接口详情（除了登录接口，其他都需要校验用户是否登录，code = 3，表示未登录，前端跳转到登录页面）
+
+###  1.接口描述：新增或者修改首页资源
+
+接口地址：	/backend/homePageResource
+
+HTTP请求方式：	POST
+
+请求参数： id: 资源id（新增无，修改有），type：类型（1，图片；2，视频；3，文档），order：顺序（该资源的位置），MultipartFile：上传的文件资源
+
+返回格式：	JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":1}
+
+###  2.接口描述：通过id查询该首页资源
+
+接口地址：	/backend/homePageResource/{id}
+
+HTTP请求方式：	GET
+
+请求参数：无（id通过restful风格，拼接在url的/{id}）
+
+返回格式：	JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":{"id":"1","status":0,"createTime":"2019-11-06 18:34:32","rid":"1c40cbc03a4e4ac79d5b50f1a7b65201","uri":"\\5ea10a62278b440baeb0e28f1d71f37b.jpg","type":2,"order":0}}
+
+###  3.接口描述：通过id删除该首页资源
+
+接口地址：	/backend/homePageResource/{id}
+
+HTTP请求方式：	DELETE
+
+请求参数：无（id通过restful风格，拼接在url的/{id}）
+
+返回格式：	JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":1}
+
+###  4.接口描述：首页资源列表
+
+接口地址：	/backend/homePageResource
+
+HTTP请求方式：	GET
+
+请求参数：pageNum：第几页，pageSize：页大小，start：开始时间（2019-11-01），end：结束时间（2019-11-02），type：类型（1，图片；2，视频；3，文档）
+
+返回格式：	JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":{"pageNum":2,"pageSize":1,"offset":1,"totalNum":2,"totalSize":2,"result":[{"id":"1","status":0,"createTime":"2019-11-06 18:34:32","rid":"1c40cbc03a4e4ac79d5b50f1a7b65201","uri":"\\5ea10a62278b440baeb0e28f1d71f37b.jpg","type":2,"order":0}]}}
+
+###  5.接口描述：新增或者修改用户
+
+接口地址：	/backend/user
+
+HTTP请求方式：	POST
+
+请求参数： name：用户名，password：密码
+
+返回格式：	JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":1}
+
+###  6.接口描述：通过name查询该用户（用于检查是否重名）
+
+接口地址：	/backend/user/{name}
+
+HTTP请求方式：	GET
+
+请求参数：无（name通过restful风格，拼接在url的/{name}）
+
+返回格式：	JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":{"id":null,"status":0,"createTime":"2019-11-06 16:45:36","name":"admin","password":"96e79218965eb72c92a549dd5a330112","role":0}}
+
+###  7.接口描述：通过name删除该用户
+
+接口地址：	/backend/user/{name}
+
+HTTP请求方式：	DELETE
+
+请求参数：无（name通过restful风格，拼接在url的/{name}）
+
+返回格式：	JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":1}
+
+###  8.接口描述：用户列表
+
+接口地址：	/backend/user
+
+HTTP请求方式：	GET
+
+请求参数：无
+
+返回格式：	JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":[{"id":null,"status":0,"createTime":"2019-11-06 16:51:07","name":"test1","password":"e10adc3949ba59abbe56e057f20f883e","role":1}]}
+
+
+###  9.接口描述：新增或者修改新闻
+
+接口地址：	/backend/news
+
+HTTP请求方式：	POST
+
+请求参数： id: 资源id（新增无，修改有），title：标题，author：作者，abstracts：摘要，content：内容（富文本），status：状态（0，未发布；1，已发布），MultipartFile：上传的文件资源
+
+返回格式：	JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":1}
+
+###  10.接口描述：通过id查询该新闻
+
+接口地址：	/backend/news/{id}
+
+HTTP请求方式：	GET
+
+请求参数：无（id通过restful风格，拼接在url的/{id}）
+
+返回格式：	JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":{"id":"1","status":0,"createTime":"2019-11-06 19:23:27","title":"test","author":null,"rid":"dc620bb398ee44aaa1b82b02b9a8ea6e","abstracts":null,"content":"我去","uri":"\\c6d547b26ab84c98acbd150ecb7631d2.jpg"}}
+
+###  11.接口描述：通过id删除该新闻
+
+接口地址：	/backend/news/{id}
+
+HTTP请求方式：	DELETE
+
+请求参数：无（id通过restful风格，拼接在url的/{id}）
+
+返回格式：	JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":1}
+
+###  12.接口描述：新闻列表
+
+接口地址：	/backend/news
+
+HTTP请求方式：	GET
+
+请求参数：pageNum：第几页，pageSize：页大小，start：开始时间（2019-11-01），end：结束时间（2019-11-02）
+
+返回格式：	JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":{"pageNum":2,"pageSize":1,"offset":1,"totalNum":2,"totalSize":2,"result":[{"id":"1","status":0,"createTime":"2019-11-06 19:23:27","title":"test","author":null,"rid":"dc620bb398ee44aaa1b82b02b9a8ea6e","abstracts":null,"content":"我去","uri":"\\c6d547b26ab84c98acbd150ecb7631d2.jpg"}]}}
+
+###  13.接口描述：发布或者取消发布新闻
+
+接口地址：	/backend/news/{id}/{status}
+
+HTTP请求方式：	POST
+
+请求参数： id: 资源id，status：状态（0，未发布；1，已发布）。注意：restful风格，拼接在url
+
+返回格式：	JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":1}
+
+###  14.接口描述：用户登录（不需要登录校验，登录成功之后根据返回的角色显示菜单。role（0，admin；1，普通用户））
+
+接口地址：	/backend/login
+
+HTTP请求方式：	POST
+
+请求参数： name：用户名，password：密码
+
+返回格式：	JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":{"id":null,"status":0,"createTime":"2019-11-06 16:51:07","name":"test1","password":"e10adc3949ba59abbe56e057f20f883e","role":1}}
+
+###  15.接口描述：用户登出
+
+接口地址：	/backend/logout
+
+HTTP请求方式：	POST
+
+请求参数：无
+
+返回格式：	JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":1}
+
+
+###  16.接口描述：联系人列表
+
+接口地址：	/backend/contact
+
+HTTP请求方式：	GET
+
+请求参数：pageNum：第几页，pageSize：页大小，start：开始时间（2019-11-01），end：结束时间（2019-11-02）
+
+返回格式：	JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":{"pageNum":2,"pageSize":1,"offset":1,"totalNum":4,"totalSize":4,"result":[{"id":"3","status":0,"createTime":"2019-11-07 15:53:47","name":"test1","email":"2872869434@qq.com","phone":null,"content":"哈哈"}]}}
