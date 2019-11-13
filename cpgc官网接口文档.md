@@ -72,6 +72,20 @@ HTTP请求方式：	POST
 
 {"code":1,"msg":"请求成功","data":1}
 
+###  5.接口描述：菜单信息
+
+接口地址：	/homePage/menu
+
+HTTP请求方式：	GET
+
+请求参数： 无
+
+返回格式：	JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":[{"id":"1","status":0,"createTime":"2019-11-13 15:07:11","name":"首页","uri":"/index.html","parentid":null,"content":null,"subMenus":[]},{"id":"2","status":0,"createTime":"2019-11-13 15:07:11","name":"关于我们","uri":"/about.html","parentid":null,"content":null,"subMenus":[{"id":"9","status":0,"createTime":"2019-11-13 15:07:11","name":"公司背景","uri":null,"parentid":"2","content":null,"subMenus":null},{"id":"10","status":0,"createTime":"2019-11-13 15:07:11","name":"入园企业","uri":null,"parentid":"2","content":null,"subMenus":null},{"id":"11","status":0,"createTime":"2019-11-13 15:07:11","name":"人力资源","uri":null,"parentid":"2","content":null,"subMenus":null}]},{"id":"3","status":0,"createTime":"2019-11-13 15:07:11","name":"泰国投资环境","uri":"/investment.html","parentid":null,"content":null,"subMenus":[{"id":"12","status":0,"createTime":"2019-11-13 15:07:11","name":"泰国概况","uri":null,"parentid":"3","content":null,"subMenus":null},{"id":"13","status":0,"createTime":"2019-11-13 15:07:11","name":"泰国投资优势","uri":null,"parentid":"3","content":null,"subMenus":null},{"id":"14","status":0,"createTime":"2019-11-13 15:07:11","name":"投资优惠政策","uri":null,"parentid":"3","content":null,"subMenus":null},{"id":"15","status":0,"createTime":"2019-11-13 15:07:11","name":"目标产业","uri":null,"parentid":"3","content":null,"subMenus":null}]},{"id":"4","status":0,"createTime":"2019-11-13 15:07:11","name":"工业园概况","uri":"/overview.html","parentid":null,"content":null,"subMenus":[{"id":"16","status":0,"createTime":"2019-11-13 15:07:11","name":"地理位置","uri":null,"parentid":"4","content":null,"subMenus":null},{"id":"17","status":0,"createTime":"2019-11-13 15:07:11","name":"地块信息","uri":null,"parentid":"4","content":null,"subMenus":null},{"id":"18","status":0,"createTime":"2019-11-13 15:07:11","name":"基础设施","uri":null,"parentid":"4","content":null,"subMenus":null},{"id":"19","status":0,"createTime":"2019-11-13 15:07:11","name":"园区视频","uri":null,"parentid":"4","content":null,"subMenus":null}]},{"id":"5","status":0,"createTime":"2019-11-13 15:07:11","name":"入园指南","uri":"/guide.html","parentid":null,"content":null,"subMenus":[{"id":"20","status":0,"createTime":"2019-11-13 15:07:11","name":"投资服务","uri":null,"parentid":"5","content":null,"subMenus":null},{"id":"21","status":0,"createTime":"2019-11-13 15:07:11","name":"入驻方式","uri":null,"parentid":"5","content":null,"subMenus":null}]},{"id":"6","status":0,"createTime":"2019-11-13 15:07:11","name":"新闻中心","uri":"/news.html","parentid":null,"content":null,"subMenus":[{"id":"22","status":0,"createTime":"2019-11-13 15:07:11","name":"园区新闻","uri":null,"parentid":"6","content":null,"subMenus":null},{"id":"23","status":0,"createTime":"2019-11-13 15:07:11","name":"社会责任","uri":null,"parentid":"6","content":null,"subMenus":null}]},{"id":"7","status":0,"createTime":"2019-11-13 15:07:11","name":"联系我们","uri":"/contact.html","parentid":null,"content":null,"subMenus":[]},{"id":"8","status":0,"createTime":"2019-11-13 15:07:11","name":"英文网站","uri":"http://www.cg-corp.com","parentid":null,"content":null,"subMenus":[]}]}
+
 
 ## 内容管理系统接口详情（除了登录接口，其他都需要校验用户是否登录，code = 3，表示未登录，前端跳转到登录页面）
 
@@ -300,3 +314,60 @@ HTTP请求方式：	GET
 返回json格式示例：
 
 {"code":1,"msg":"请求成功","data":{"pageNum":2,"pageSize":1,"offset":1,"totalNum":4,"totalSize":4,"result":[{"id":"3","status":0,"createTime":"2019-11-07 15:53:47","name":"test1","email":"2872869434@qq.com","phone":null,"content":"哈哈"}]}}
+
+###  17.接口描述：菜单列表（可以后台设置内容）
+
+接口地址：	/backend/menu
+
+HTTP请求方式：	GET
+
+请求参数：无
+
+返回格式：JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":[{"id":"9","status":0,"createTime":"2019-11-12 19:15:01","name":"公司背景","uri":null,"parentid":"2","content":null,"subMenus":null},{"id":"10","status":0,"createTime":"2019-11-12 19:15:01","name":"入园企业","uri":null,"parentid":"2","content":"哈哈","subMenus":null},{"id":"11","status":0,"createTime":"2019-11-12 19:15:01","name":"人力资源","uri":null,"parentid":"2","content":null,"subMenus":null},{"id":"12","status":0,"createTime":"2019-11-12 19:15:01","name":"泰国概况","uri":null,"parentid":"3","content":null,"subMenus":null},{"id":"13","status":0,"createTime":"2019-11-12 19:15:01","name":"泰国投资优势","uri":null,"parentid":"3","content":null,"subMenus":null},{"id":"14","status":0,"createTime":"2019-11-12 19:15:02","name":"投资优惠政策","uri":null,"parentid":"3","content":null,"subMenus":null},{"id":"15","status":0,"createTime":"2019-11-12 19:15:02","name":"目标产业","uri":null,"parentid":"3","content":null,"subMenus":null},{"id":"16","status":0,"createTime":"2019-11-12 19:15:02","name":"地理位置","uri":null,"parentid":"4","content":null,"subMenus":null},{"id":"17","status":0,"createTime":"2019-11-12 19:15:02","name":"地块信息","uri":null,"parentid":"4","content":null,"subMenus":null},{"id":"18","status":0,"createTime":"2019-11-12 19:15:02","name":"基础设施","uri":null,"parentid":"4","content":null,"subMenus":null},{"id":"19","status":0,"createTime":"2019-11-12 19:15:02","name":"园区视频","uri":null,"parentid":"4","content":null,"subMenus":null},{"id":"20","status":0,"createTime":"2019-11-12 19:15:02","name":"投资服务","uri":null,"parentid":"5","content":null,"subMenus":null},{"id":"21","status":0,"createTime":"2019-11-12 19:15:02","name":"入驻方式","uri":null,"parentid":"5","content":null,"subMenus":null},{"id":"22","status":0,"createTime":"2019-11-12 19:15:02","name":"园区新闻","uri":null,"parentid":"6","content":null,"subMenus":null},{"id":"23","status":0,"createTime":"2019-11-12 19:15:02","name":"社会责任","uri":null,"parentid":"6","content":"<html>哈哈</html>","subMenus":null}]}
+
+
+###  18.接口描述：通过id获取单个菜单信息
+
+接口地址：	/backend/menu/{id}
+
+HTTP请求方式：	GET
+
+请求参数：请求参数：无（id通过restful风格，拼接在url的/{id}）
+
+返回格式：	JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":{"id":"22","status":0,"createTime":"2019-11-12 19:15:02","name":"园区新闻","uri":null,"parentid":"6","content":null,"subMenus":null}}
+
+###  19.接口描述：上传菜单内容的资源（通过富文本上传图片或者视频）
+
+接口地址：	/backend/menu/resource
+
+HTTP请求方式：	POST
+
+请求参数：MultipartFile：上传的文件资源
+
+返回格式：	JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":"\\1a7326bc3f7041e8a5131ab6c0a58aad.jpg"}
+
+###  20.接口描述：设置菜单内容（富文本保存提交）
+
+接口地址：	/backend/menu
+
+HTTP请求方式：	POST
+
+请求参数：id：菜单id, content:内容（富文本）
+
+返回格式：	JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":1}
