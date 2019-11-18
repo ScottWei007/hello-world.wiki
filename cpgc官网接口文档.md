@@ -58,7 +58,21 @@ HTTP请求方式：	GET
 
 {"code":1,"msg":"请求成功","data":[{"id":"2","status":1,"createTime":"2019-11-06 19:28:21","title":"test","author":null,"rid":"e110e93d08cd4bb8858f378fd0662005","abstracts":null,"content":"我去","uri":"\\3401d58595a84332a8dab5a79ab65b0b.jpg"}]}
 
-###  4.接口描述：提交联系人信息
+###  4.接口描述：通过id查询该新闻
+
+接口地址：	/homePage/news/{id}
+
+HTTP请求方式：	GET
+
+请求参数：无（id通过restful风格，拼接在url的/{id}）
+
+返回格式：	JSON
+
+返回json格式示例：
+
+{"code":1,"msg":"请求成功","data":{"id":"1","status":0,"createTime":"2019-11-06 19:23:27","title":"test","author":null,"rid":"dc620bb398ee44aaa1b82b02b9a8ea6e","abstracts":null,"content":"我去","uri":"\\c6d547b26ab84c98acbd150ecb7631d2.jpg"}}
+
+###  5.接口描述：提交联系人信息
 
 接口地址：	/homePage/contact
 
@@ -72,7 +86,7 @@ HTTP请求方式：	POST
 
 {"code":1,"msg":"请求成功","data":1}
 
-###  5.接口描述：菜单信息
+###  6.接口描述：菜单信息
 
 接口地址：	/homePage/menu
 
