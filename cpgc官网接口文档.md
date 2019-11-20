@@ -109,7 +109,7 @@ HTTP请求方式：	GET
 
 HTTP请求方式：	POST
 
-请求参数： id: 资源id（新增无，修改有），type：类型（1，图片；2，视频；3，文档），order：顺序（该资源的位置），MultipartFile：上传的文件资源
+请求参数： id: 资源id（新增无，修改有），type：类型（1，图片；2，视频；3，文档），order：顺序（该资源的位置），rid：资源id
 
 返回格式：	JSON
 
@@ -222,7 +222,7 @@ HTTP请求方式：	GET
 
 HTTP请求方式：	POST
 
-请求参数： id: 资源id（新增无，修改有），title：标题，author：作者，abstracts：摘要，content：内容（富文本），status：状态（0，未发布；1，已发布），MultipartFile：上传的文件资源
+请求参数： id: 资源id（新增无，修改有），title：标题，author：作者，abstracts：摘要，content：内容（富文本），status：状态（0，未发布；1，已发布），rid：资源id
 
 返回格式：	JSON
 
@@ -358,9 +358,9 @@ HTTP请求方式：	GET
 
 {"code":1,"msg":"请求成功","data":{"id":"22","status":0,"createTime":"2019-11-12 19:15:02","name":"园区新闻","uri":null,"parentid":"6","content":null,"subMenus":null}}
 
-###  19.接口描述：上传菜单内容的资源（通过富文本上传图片或者视频）
+###  19.接口描述：上传资源
 
-接口地址：	/backend/menu/resource
+接口地址：	/backend/resource
 
 HTTP请求方式：	POST
 
@@ -370,7 +370,7 @@ HTTP请求方式：	POST
 
 返回json格式示例：
 
-{"code":1,"msg":"请求成功","data":"\\1a7326bc3f7041e8a5131ab6c0a58aad.jpg"}
+{"code":1,"msg":"请求成功","data":{"id":"58f745fd16e9488eb8e27b02f4acb3f6","status":0,"createTime":null,"name":"haha.jpg","uri":"\\481928726ecb433887f0b532f3ec38ea.jpg"}}
 
 ###  20.接口描述：设置菜单内容（富文本保存提交）
 
